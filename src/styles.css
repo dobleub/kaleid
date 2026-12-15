@@ -1,0 +1,111 @@
+@import "@fontsource/outfit/latin-400.css";
+@import "@fontsource/outfit/latin-500.css";
+@import "@fontsource/outfit/latin-600.css";
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/fraunces/latin-500-italic.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Liberation Sans", "DejaVu Sans", sans-serif;
+  --font-display: "Fraunces", "Liberation Serif", "DejaVu Serif", serif;
+  --color-bg: #110f16;
+  --color-fg: #f3eee6;
+  --color-muted: #b3ab9f;
+  --color-accent: #e4b15a;
+  --color-line: #3a3344;
+  --radius-xl: 1rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.dock {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.segments {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.segments:focus {
+  outline: none;
+}
+
+.segments:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.segments::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--color-line);
+  border-radius: 999px;
+}
+
+.segments::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.56rem;
+  border: 2px solid var(--color-bg);
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.segments::-moz-range-track {
+  height: 2px;
+  background: var(--color-line);
+  border: none;
+  border-radius: 999px;
+}
+
+.segments::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--color-bg);
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+@media (max-height: 560px) {
+  .hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock button {
+    transition: none;
+  }
+}
